@@ -7,8 +7,7 @@ from sentence_transformers import SentenceTransformer
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 SOURCE = Path(__file__).resolve().parent
-LLM_NAME = "AutoModelForCausalLM.from_pretrained" 
-llm.lm_head.weight = llm.get_input_embeddings().weight# small and faster
+LLM_NAME = "HuggingFaceTB/SmolLM2-360M-Instruct"  # small model for free hosting
 
 # Load the saved chunks and search index
 with open(SOURCE / "chunks.json", encoding="utf-8") as f:
@@ -19,6 +18,7 @@ index = faiss.read_index(str(SOURCE / "index.faiss"))
 embedder = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 tokenizer = AutoTokenizer.from_pretrained(LLM_NAME)
 llm = AutoModelForCausalLM.from_pretrained(LLM_NAME, dtype="auto")
+llm.lm_head.weight = llm.get_input_embeddings().weight  # share the weights
 
 # Prompt engineering: one rule for document questions, one for normal chat
 DOC_PROMPT = (
