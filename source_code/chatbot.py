@@ -7,7 +7,8 @@ from sentence_transformers import SentenceTransformer
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 SOURCE = Path(__file__).resolve().parent
-LLM_NAME = "HuggingFaceTB/SmolLM2-360M-Instruct"  # small and faster
+LLM_NAME = "AutoModelForCausalLM.from_pretrained" 
+llm.lm_head.weight = llm.get_input_embeddings().weight# small and faster
 
 # Load the saved chunks and search index
 with open(SOURCE / "chunks.json", encoding="utf-8") as f:
